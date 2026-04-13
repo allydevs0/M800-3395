@@ -1,0 +1,211 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap');
+
+:root {
+  --razer-black: #111111;
+  --razer-grey: #1c1c1c;
+  --razer-highlight: #282828;
+  --razer-green: #44d62c;
+  --razer-green-glow: 0 0 15px rgba(68, 214, 44, 0.4);
+  --text-main: #ffffff;
+  --text-muted: #999999;
+  --panel-border: 1px solid #333333;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--razer-black);
+  color: var(--text-main);
+  height: 100vh;
+  overflow: hidden;
+  user-select: none;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+/* Header Navigation (Razer Style) */
+.header-nav {
+  height: 60px;
+  background: #000;
+  border-bottom: 2px solid #222;
+  display: flex;
+  align-items: center;
+  padding: 0 20px;
+  gap: 30px;
+}
+
+.nav-item {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  cursor: pointer;
+  letter-spacing: 1px;
+  transition: color 0.2s;
+  padding: 20px 0;
+  position: relative;
+}
+
+.nav-item:hover {
+  color: #fff;
+}
+
+.nav-item.active {
+  color: var(--razer-green);
+}
+
+.nav-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--razer-green);
+  box-shadow: var(--razer-green-glow);
+}
+
+/* Main Content Layout */
+.main-content {
+  flex: 1;
+  display: flex;
+  background: radial-gradient(circle at center, #1b1b1b 0%, #0d0d0d 100%);
+  position: relative;
+}
+
+.viewport {
+  flex: 1.5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.mouse-img {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 40px rgba(0, 0, 0, 0.8));
+}
+
+/* Config Sidebar (Right Side) */
+.config-side {
+  flex: 1;
+  background: #151515;
+  border-left: 1px solid #222;
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.config-card {
+  background: #1c1c1c;
+  border: 1px solid #333;
+  border-radius: 4px;
+  padding: 16px;
+}
+
+.card-title {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  font-weight: 800;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Common UI Elements */
+.btn {
+  background: #252525;
+  border: 1px solid #444;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 2px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.btn:hover {
+  border-color: var(--razer-green);
+}
+
+.btn.active {
+  background: var(--razer-green);
+  color: #000;
+  border-color: var(--razer-green);
+}
+
+.status-bar {
+  height: 24px;
+  background: #000;
+  border-top: 1px solid #222;
+  display: flex;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 11px;
+  color: var(--text-muted);
+  justify-content: space-between;
+}
+
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  background: #333;
+  height: 4px;
+  border-radius: 2px;
+  outline: none;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 14px;
+  width: 14px;
+  background: var(--razer-green);
+  border-radius: 2px;
+  cursor: pointer;
+  box-shadow: var(--razer-green-glow);
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.flex-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+select {
+  background: #000;
+  border: 1px solid #333;
+  color: #fff;
+  padding: 6px;
+  font-size: 12px;
+}
+
+/* Animations */
+.animate-fade {
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: translateX(0); }
+}
